@@ -1,0 +1,30 @@
+server:
+  compression:
+    enabled: true
+  servlet:
+    context-path: /api/v1
+  error:
+    path: /error
+
+spring:
+  liquibase:
+    change-log: classpath:/db/changelog/master.yaml
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5433/customer_db?currentSchema=customer}
+    username: ${DATASOURCE_USERNAME:zarwone}
+    password: ${DATASOURCE_PASSWORD:zarwone}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  devtools:
+    livereload:
+      enabled: true
+    restart:
+      enabled: true
+  web:
+    resources:
+      add-mappings: false
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG

@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002
+      author: zarwone
+      changes:
+        - sql:
+            sql: |
+              CREATE SEQUENCE IF NOT EXISTS address_seq START WITH 1 INCREMENT BY 1;
+              CREATE SEQUENCE IF NOT EXISTS customer_seq START WITH 1 INCREMENT BY 1;
+
+              -- Insertion des adresses avec ID forcé
+              INSERT INTO address(address_id, street, house_number, zip_code) VALUES
+                (1, 'Rue de la Paix', '12B', '75002'),
+                (2, 'Avenue des Champs-Élysées', '50', '75008'),
+                (3, 'Boulevard Saint-Germain', '21', '75005'),
+                (4, 'Rue de Rivoli', '100', '75001'),
+                (5, 'Avenue Victor Hugo', '7', '75016');
+
+              -- Insertion des clients en utilisant les IDs
+              INSERT INTO customer(first_name, last_name, email, address_id) VALUES
+                ('Jean', 'Dupont', 'jean.dupont@example.com', 1),
+                ('Marie', 'Durand', 'marie.durand@example.com', 2),
+                ('Paul', 'Martin', 'paul.martin@example.com', 3),
+                ('Sophie', 'Bernard', 'sophie.bernard@example.com', 4),
+                ('Luc', 'Moreau', 'luc.moreau@example.com', 5);
+              
+              -- Synchroniser la séquence avec le max actuel
+              SELECT setval('address_seq', COALESCE((SELECT MAX(address_id) FROM address), 0), true);
+              SELECT setval('customer_seq', COALESCE((SELECT MAX(customer_id) FROM customer), 0), true);
+
+rollback:
+  - sql:
+      sql: |
+        DROP SCHEMA customer CASCADE;
+        CREATE SCHEMA customer;

@@ -1,0 +1,6 @@
+spring:
+  profiles:
+    active: native
+logging:
+  level:
+    com.netflix.eureka: warn

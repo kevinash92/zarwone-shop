@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001
+      author: zarwone
+      changes:
+        - tagDatabase:
+            tag: v1.0
+        # Création de la table address
+        - createTable:
+            tableName: address
+            columns:
+              - column:
+                  name: address_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: street
+                  type: VARCHAR(255)
+              - column:
+                  name: house_number
+                  type: VARCHAR(255)
+              - column:
+                  name: zip_code
+                  type: VARCHAR(255)
+
+        # Création de la table customer
+        - createTable:
+            tableName: customer
+            columns:
+              - column:
+                  name: customer_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: first_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: VARCHAR(255)
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: address_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+
+        # Ajout de la contrainte FK pour relation 1:1
+        - addForeignKeyConstraint:
+            baseTableName: customer
+            baseColumnNames: address_id
+            referencedTableName: address
+            referencedColumnNames: address_id
+            constraintName: fk_customer_address
+
+      rollback:
+        - dropTable:
+            tableName: customer
+        - dropTable:
+            tableName: address
